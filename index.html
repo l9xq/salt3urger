@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<title>سلطع برجر</title>
+<meta name="claude:search" content="Salt Burger restaurant website in Arabic. The home poster has buttons for the menu pages and for the branches, map links and delivery numbers.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#161616;color:#fff;font-family:system-ui,Tahoma,sans-serif}
+main{max-width:560px;margin:0 auto}
+.page{position:relative}
+#p-menu,#p-locations{margin-bottom:80px}
+img{display:block;width:100%;height:auto}
+.menu{-webkit-mask-image:linear-gradient(transparent,#000 2%,#000 98%,transparent);mask-image:linear-gradient(transparent,#000 2%,#000 98%,transparent);margin-bottom:-2%}
+.spot{position:absolute;border-radius:12px}
+.spot:active{background:rgba(255,255,255,.18)}
+.spot:focus-visible{outline:3px solid #e9b44c}
+.back{position:fixed;z-index:5;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px;background:#d51f26;border:1px solid #e9b44c;color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:99px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:10px;font-weight:700;white-space:nowrap;direction:rtl;user-select:text}
+</style>
+<main>
+<div class="page" id="p-home"><img class="" src="img/S1.webp" width="1080" height="1920" alt="سلطع برجر: اختر وجهتك"><a class="spot" href="#menu" aria-label="تصفح المنيو"  style="left:13.60%;top:73.99%;width:72.74%;height:6.44%"></a><a class="spot" href="#locations" aria-label="الفروع واللوكيشن"  style="left:13.60%;top:82.03%;width:72.74%;height:6.17%"></a></div>
+<div class="page" id="p-menu" hidden><img class="menu" src="img/m1.webp" width="1080" height="1920" alt="غلاف المنيو"><img class="menu" src="img/m2.webp" width="1080" height="1920" alt="برجر لحمة"><img class="menu" src="img/m3.webp" width="1080" height="1920" alt="برجر فراخ"><img class="menu" src="img/m5.webp" width="1080" height="1920" alt="كشري"><img class="menu" src="img/m4.webp" width="1080" height="1920" alt="تشيكن راب"><img class="menu" src="img/m6.webp" width="1080" height="1920" alt="ريزو"><img class="menu" src="img/m7.webp" width="1080" height="1920" alt="الإضافات"></div>
+<div class="page" id="p-locations" hidden><img class="" src="img/L1.webp" width="1080" height="1920" alt="أرقام وفروع سلطع برجر"><a class="spot" href="https://www.google.com/maps?q=30.080589,31.2454069" aria-label="فرع مترو روض الفرج على الخريطة" target="_blank" rel="noopener" style="left:8.97%;top:31.06%;width:58.32%;height:7.18%"></a><a class="spot" href="https://www.google.com/maps?q=30.0767566,31.2441465" aria-label="فرع طوسون على الخريطة" target="_blank" rel="noopener" style="left:8.97%;top:39.21%;width:58.32%;height:5.43%"></a><a class="spot" href="https://www.google.com/maps?q=30.121132,31.254606" aria-label="فرع أباتشي مول على الخريطة" target="_blank" rel="noopener" style="left:8.97%;top:45.61%;width:58.32%;height:5.43%"></a><a class="spot" href="tel:01119302207" aria-label="اتصل 01119302207" data-phone="01119302207" style="left:12.08%;top:66.77%;width:33.47%;height:2.91%"></a><a class="spot" href="tel:01508973350" aria-label="اتصل 01508973350" data-phone="01508973350" style="left:52.45%;top:66.77%;width:34.85%;height:2.91%"></a><a class="spot" href="tel:01205527951" aria-label="اتصل 01205527951" data-phone="01205527951" style="left:12.08%;top:75.70%;width:33.47%;height:3.03%"></a><a class="spot" href="tel:01092027932" aria-label="اتصل 01092027932" data-phone="01092027932" style="left:52.45%;top:75.70%;width:34.85%;height:3.03%"></a><a class="spot" href="https://www.facebook.com/profile.php?id=100064069752640" aria-label="فيسبوك" target="_blank" rel="noopener" style="left:42.79%;top:85.40%;width:4.76%;height:3.49%"></a><a class="spot" href="https://www.instagram.com/salta3burger2024" aria-label="إنستجرام" target="_blank" rel="noopener" style="left:47.55%;top:85.40%;width:4.83%;height:3.49%"></a><a class="spot" href="https://www.tiktok.com/@salt3urger" aria-label="تيك توك" target="_blank" rel="noopener" style="left:52.38%;top:85.40%;width:4.83%;height:3.49%"></a></div>
+</main>
+<a class="back" href="#home" hidden>الرئيسية</a>
+<div id="toast" role="status" hidden></div>
+<script>
+function show(){var h=location.hash.slice(1);if(h!=='menu'&&h!=='locations')h='home';
+['home','menu','locations'].forEach(function(n){document.getElementById('p-'+n).hidden=n!==h});
+document.querySelector('.back').hidden=h==='home';scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+var t;document.querySelectorAll('[data-phone]').forEach(function(a){a.addEventListener('click',function(){
+var n=a.dataset.phone,box=document.getElementById('toast');
+function say(m){box.textContent=m;box.hidden=false;clearTimeout(t);t=setTimeout(function(){box.hidden=true},4000)}
+say('الرقم: '+n);try{navigator.clipboard.writeText(n).then(function(){say('اتنسخ الرقم '+n)},function(){})}catch(e){}
+})});
+</script>
+</body>
+</html>
